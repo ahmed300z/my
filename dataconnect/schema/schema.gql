@@ -1,0 +1,51 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  photoUrl: String
+  bio: String
+}
+
+type Category @table {
+  name: String!
+}
+
+type Business @table {
+  name: String!
+  category: Category!
+  address: String!
+  city: String!
+  state: String!
+  zipCode: String!
+  createdAt: Timestamp!
+  description: String
+  phone: String
+  website: String
+  hoursOfOperation: String
+  photoUrl: String
+  latitude: Float
+  longitude: Float
+  owner: User!
+}
+
+type Review @table {
+  rating: Int!
+  createdAt: Timestamp!
+  comment: String
+  user: User!
+  business: Business!
+}
+
+type Post @table {
+  title: String!
+  content: String!
+  createdAt: Timestamp!
+  imageUrl: String
+  expirationDate: Timestamp
+  business: Business!
+}
+
+type FavoriteBusiness @table(key: ["user", "business"]) {
+  user: User!
+  business: Business!
+}
